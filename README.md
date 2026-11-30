@@ -1,2 +1,130 @@
-# rajdeo-kumar-portfolio
-rajdeo-kumar-portfolio
+# Portfolio Management System
+
+A full-stack portfolio management system with Admin Panel, Portfolio Website, and Spring Boot REST API.
+
+## 🏗️ Project Structure
+
+```
+rajdeo-portfolio/
+├── portfolio-backend/     ← Spring Boot REST API (Port 8080)
+├── portfolio-admin/       ← React Admin Panel (Port 5173)
+└── portfolio-website/     ← React Portfolio Site (Port 5174)
+```
+
+---
+
+## 📋 Prerequisites
+
+- Java 17+
+- Maven 3.8+
+- Node.js 18+
+- PostgreSQL 14+
+
+---
+
+## 🗄️ Database Setup
+
+1. Create PostgreSQL database:
+```sql
+CREATE DATABASE portfolio_db;
+```
+
+2. Update `portfolio-backend/src/main/resources/application.properties`:
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/portfolio_db
+spring.datasource.username=postgres
+spring.datasource.password=your_password
+```
+
+Tables are auto-created by Hibernate on first startup.
+
+---
+
+## 🚀 Running the Application
+
+### 1. Start Backend (Spring Boot)
+```bash
+cd portfolio-backend
+mvn spring-boot:run
+```
+API runs at: http://localhost:8080
+
+### 2. Start Admin Panel
+```bash
+cd portfolio-admin
+npm run dev
+```
+Admin runs at: http://localhost:5173
+Login page: http://localhost:5173/login
+Signup page: http://localhost:5173/signup
+
+### 3. Start Portfolio Website
+```bash
+cd portfolio-website
+npm run dev
+```
+Portfolio runs at: http://localhost:5174
+
+---
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET/POST/PUT/DELETE | `/api/profile` | Profile management |
+| POST | `/api/profile/{id}/resume` | Upload profile resume |
+| GET | `/uploads/**` | Access uploaded resume files |
+| POST | `/api/auth/register` | Create admin account (name, mobile, password) |
+| POST | `/api/auth/login` | Admin login with mobile and password |
+| GET/POST/PUT/DELETE | `/api/skills` | Skills management |
+| GET/POST/PUT/DELETE | `/api/projects` | Projects management |
+| GET | `/api/projects/featured` | Get featured projects |
+| GET/POST/PUT/DELETE | `/api/experience` | Experience management |
+| GET/POST/PUT/DELETE | `/api/education` | Education management |
+| GET/POST/PUT/DELETE | `/api/certifications` | Certifications management |
+| GET/POST | `/api/contact` | Contact messages |
+| PATCH | `/api/contact/{id}/read` | Mark message as read |
+| GET | `/api/dashboard/stats` | Dashboard statistics |
+
+---
+
+## 🎨 Admin Panel Features
+
+- **Dashboard** – Stats overview (skills, projects, experiences, messages)
+- **Mobile Login Authentication** – Register/login using mobile number + password
+- **Signup + Logout** – Dedicated signup mode and logout actions from header/sidebar
+- **Profile Management** – CRUD for personal info, social links, bio
+- **Skills** – Grouped by category with proficiency bars
+- **Projects** – Featured/non-featured, tech tags, GitHub/Live links
+- **Experience** – Timeline view with company, role, technologies
+- **Education** – Degree, institution, grade tracking
+- **Certifications** – With credential verification links
+- **Messages** – Email inbox from contact form with read/unread tracking
+
+---
+
+## 🌐 Portfolio Website Sections
+
+- **Hero** – Animated intro with profile image, CTAs
+- **About** – Bio, contact info, stats
+- **Skills** – Filterable by category with progress bars
+- **Projects** – Grid with featured filter, GitHub/Live links
+- **Experience** – Vertical timeline
+- **Education** – Academic history
+- **Certifications** – Grid with verify links
+- **Contact** – Form that saves to database
+- **Admin Button** – Redirects to Admin login page
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 18, Vite, Tailwind CSS |
+| Admin UI | Lucide React, React Hook Form, React Hot Toast |
+| HTTP | Axios |
+| Backend | Spring Boot 3.2, Spring Data JPA |
+| Database | PostgreSQL |
+| ORM | Hibernate |
+| Build | Maven |
